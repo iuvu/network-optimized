@@ -461,8 +461,8 @@ main() {
                 fi
     
                 echo ""
+                print_info "检测当前拥塞状态：$(sysctl -n net.ipv4.tcp_congestion_control)"
                 print_success "TCP/IP & BBR 优化安装完成！"
-                print_info "当前BBR状态：$(sysctl -n net.ipv4.tcp_congestion_control)"
                 ;;
             2)
                 uninstall_bbr
