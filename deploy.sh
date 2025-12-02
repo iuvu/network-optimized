@@ -323,6 +323,12 @@ EOF
     print_success "TCP/IP优化配置已应用"
 }
 
+setup_system_services
+optimize_network
+setup_cni
+enable_ip_forwarding
+optimize_system  # 调用优化函数
+
 # =========== 重启网络服务使BBR完全生效 ===========
 echo ""
 echo "正在重启网络服务..."
