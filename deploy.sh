@@ -444,8 +444,25 @@ main() {
                 check_bbr_status
                 
                 echo ""
-                print_warning "安装完成！部分配置需要重启系统才能完全生效。"
-                print_info "如需完全生效，请手动执行: sudo reboot"
+                print_info "正在重启网络服务以使BBR配置生效..."
+
+                # 检测并重启网络服务
+                if systemctl is-active NetworkManager >/dev/null 2>&1; then
+                        echo "🔧 检测到 NetworkManager，重启中..."
+                        systemctl restart NetworkManager && echo "✅ NetworkManager 已重启"
+                elif systemctl is-active networking >/dev/null 2>&1; then
+                        echo "🔧 检测到 networking 服务，重启中..."
+                        systemctl restart networking && echo "✅ networking 服务已重启"
+                elif systemctl is-active systemd-networkd >/dev/null 2>&1; then
+                        echo "🔧 检测到 systemd-networkd，重启中..."
+                        systemctl restart systemd-networkd && echo "✅ systemd-networkd 已重启"
+                else
+                        echo "⚠️  未检测到标准网络服务"
+                fi
+    
+                echo ""
+                print_success "TCP/IP & BBR 优化安装完成！"
+                print_info "当前BBR状态：$(sysctl -n net.ipv4.tcp_congestion_control)"
                 ;;
             2)
                 uninstall_bbr
