@@ -323,6 +323,25 @@ EOF
     print_success "TCP/IP优化配置已应用"
 }
 
+# =========== 重启网络服务使BBR完全生效 ===========
+echo ""
+echo "正在重启网络服务..."
+
+# 检测系统类型并选择合适的网络服务重启命令
+if systemctl is-active NetworkManager >/dev/null 2>&1; then
+    echo "检测到 NetworkManager，重启中..."
+    systemctl restart NetworkManager
+elif systemctl is-active networking >/dev/null 2>&1; then
+    echo "检测到 networking 服务，重启中..."
+    systemctl restart networking
+elif systemctl is-active systemd-networkd >/dev/null 2>&1; then
+    echo "检测到 systemd-networkd，重启中..."
+    systemctl restart systemd-networkd
+else
+    echo "未检测到标准网络服务，建议手动重启系统以使BBR完全生效"
+    echo "或使用命令：reboot"
+fi
+
 # 检查BBR状态
 check_bbr_status() {
     print_info "检查BBR状态..."
