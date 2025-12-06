@@ -32,7 +32,7 @@ check_root() {
     fi
 }
 
-# 自动识别 VPS 的核心和内存数
+# 自动识别核心和内存数
 detect_system_info() {
     # 获取CPU核心数
     CPU_CORES=$(nproc)
